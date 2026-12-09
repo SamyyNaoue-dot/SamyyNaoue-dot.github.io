@@ -1,643 +1,303 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Samy Naoue — Ingénieur Automatisme & Systèmes de Contrôle</title>
+<meta name="description" content="Portfolio de Samy Naoue, ingénieur en systèmes automatisés, Master Automatique et Systèmes Électriques (SMART), Université de Lille.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg: #0B1220;
-    --panel: #10192C;
-    --panel-2: #141F36;
-    --grid-line: rgba(126,166,255,0.07);
-    --ink: #E8ECF2;
-    --ink-dim: #8C9AB8;
-    --ink-faint: #5C6786;
-    --green: #6EE7B0;
-    --amber: #E8A23A;
-    --rule: #24314D;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --sans: 'Inter', system-ui, sans-serif;
-  }
-
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-
-  body{
-    background:
-      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/48px 48px,
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/48px 48px,
-      var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{color:inherit;}
-  :focus-visible{outline: 2px solid var(--green); outline-offset: 3px;}
-
-  .wrap{max-width: 1080px; margin: 0 auto; padding: 0 28px;}
-
-  /* ---------- corner-bracket signature motif ---------- */
-  .tag{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    gap:.5em;
-    font-family:var(--mono);
-    font-size:.78rem;
-    letter-spacing:.12em;
-    color: var(--green);
-    text-transform:uppercase;
-    padding: 6px 14px;
-    border: 1px solid var(--rule);
-  }
-  .tag::before,.tag::after{
-    content:"";
-    position:absolute;
-    width:7px; height:7px;
-    border: 1px solid var(--green);
-    opacity:.9;
-  }
-  .tag::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
-  .tag::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
-
-  .tag.amber{ color: var(--amber); }
-  .tag.amber::before, .tag.amber::after{ border-color: var(--amber); }
-
-  /* ---------- nav ---------- */
-  .nav{
-    position: sticky; top:0; z-index: 50;
-    background: rgba(11,18,32,0.86);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .nav-inner{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 16px 28px; max-width: 1080px; margin:0 auto;
-  }
-  .brand{
-    font-family: var(--mono); font-weight:600; font-size:.95rem;
-    letter-spacing:.06em;
-  }
-  .brand span{ color: var(--green); }
-  .nav-links{ display:flex; gap: 28px; list-style:none; }
-  .nav-links a{
-    font-family: var(--mono); font-size:.78rem; text-decoration:none;
-    color: var(--ink-dim); letter-spacing:.08em; text-transform:uppercase;
-    transition: color .15s ease;
-  }
-  .nav-links a:hover{ color: var(--ink); }
-  .status-pill{
-    display:flex; align-items:center; gap:8px;
-    font-family: var(--mono); font-size:.72rem; color: var(--ink-dim);
-    letter-spacing:.06em;
-  }
-  .dot{ width:7px; height:7px; border-radius:50%; background: var(--green);
-    box-shadow: 0 0 0 3px rgba(110,231,176,0.18); }
-  @media (prefers-reduced-motion: no-preference){
-    .dot{ animation: pulse 2.4s ease-in-out infinite; }
-  }
-  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.45;} }
-  @media (max-width: 760px){ .nav-links, .status-pill{ display:none; } }
-
-  /* ---------- hero ---------- */
-  .hero{
-    padding: 88px 0 64px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .hero-grid{
-    display:grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items:center;
-  }
-  @media (max-width: 860px){ .hero-grid{ grid-template-columns: 1fr; } }
-
-  .eyebrow{
-    font-family: var(--mono); font-size:.8rem; color: var(--green);
-    letter-spacing:.14em; text-transform:uppercase; margin-bottom: 22px;
-    display:block;
-  }
-  h1{
-    font-family: var(--mono); font-weight:700;
-    font-size: clamp(2.4rem, 5vw, 3.6rem);
-    letter-spacing:-.01em; line-height:1.05; margin-bottom: 18px;
-  }
-  .hero-sub{
-    font-size: 1.15rem; color: var(--ink); max-width: 46ch; margin-bottom: 16px;
-    font-weight: 500;
-  }
-  .hero-body{
-    color: var(--ink-dim); max-width: 50ch; margin-bottom: 34px; font-size: .98rem;
-  }
-  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
-  .btn{
-    font-family: var(--mono); font-size:.82rem; letter-spacing:.05em;
-    padding: 13px 22px; text-decoration:none; text-transform:uppercase;
-    border: 1px solid var(--rule); transition: all .15s ease;
-    display:inline-block;
-  }
-  .btn-primary{ background: var(--green); color:#0B1220; border-color: var(--green); font-weight:600; }
-  .btn-primary:hover{ background:#8CF0C2; }
-  .btn-ghost{ color: var(--ink); }
-  .btn-ghost:hover{ border-color: var(--ink-dim); }
-
-  /* ---------- hero visual: attitude-control diagram ---------- */
-  .scope{
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    padding: 20px;
-    position:relative;
-  }
-  .scope::before, .scope::after{
-    content:""; position:absolute; width:10px; height:10px;
-    border: 1px solid var(--ink-faint);
-  }
-  .scope::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
-  .scope::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
-  .scope-head{
-    display:flex; justify-content:space-between; font-family:var(--mono);
-    font-size:.68rem; color: var(--ink-faint); letter-spacing:.08em;
-    margin-bottom: 10px; text-transform:uppercase;
-  }
-  .scope svg{ width:100%; height:auto; display:block; }
-  .orbit{ stroke: var(--rule); stroke-dasharray: 3 4; fill:none; }
-  .sat-group{ transform-origin: 130px 130px; }
-  @media (prefers-reduced-motion: no-preference){
-    .sat-group{ animation: settle 5s cubic-bezier(.2,.9,.25,1) infinite; }
-  }
-  @keyframes settle{
-    0%   { transform: rotate(34deg); }
-    24%  { transform: rotate(-14deg); }
-    37%  { transform: rotate(7deg); }
-    49%  { transform: rotate(-3deg); }
-    58%  { transform: rotate(1.2deg); }
-    65%, 100% { transform: rotate(0deg); }
-  }
-  .thruster{ opacity:0; }
-  @media (prefers-reduced-motion: no-preference){
-    .thruster{ animation: puff 5s ease-in-out infinite; }
-  }
-  @keyframes puff{
-    0%,23%{ opacity:0; } 27%{ opacity:1; } 31%{ opacity:0; }
-    38%,42%{opacity:0;} 43%{opacity:.8;} 48%{opacity:0;}
-    100%{opacity:0;}
-  }
-  .telemetry{
-    margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--rule);
-    font-family: var(--mono); font-size:.74rem; color: var(--ink-dim);
-    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
-  }
-  .telemetry b{ color: var(--green); font-weight:600; }
-
-  /* ---------- section shell ---------- */
-  section{ padding: 76px 0; border-bottom: 1px solid var(--rule); }
-  .sec-head{ margin-bottom: 40px; }
-  .sec-title{
-    font-family: var(--mono); font-weight:600; font-size: 1.7rem;
-    margin-top: 16px; letter-spacing:-.01em;
-  }
-  .sec-note{ color: var(--ink-dim); margin-top: 10px; max-width: 62ch; font-size:.95rem; }
-
-  /* ---------- profile ---------- */
-  .profile-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap: 48px; }
-  @media (max-width: 860px){ .profile-grid{ grid-template-columns: 1fr; } }
-  .profile-text p{ color: var(--ink-dim); margin-bottom: 16px; font-size: .98rem; }
-  .profile-text strong{ color: var(--ink); font-weight:600; }
-
-  .spec-sheet{ border: 1px solid var(--rule); }
-  .spec-row{
-    display:grid; grid-template-columns: 120px 1fr;
-    padding: 14px 18px; border-bottom: 1px solid var(--rule); gap: 16px;
-  }
-  .spec-row:last-child{ border-bottom:none; }
-  .spec-row .k{ font-family: var(--mono); font-size:.72rem; color: var(--ink-faint);
-    text-transform:uppercase; letter-spacing:.07em; padding-top:2px; }
-  .spec-row .v{ font-size:.92rem; color: var(--ink); }
-
-  .quote-block{
-    margin-top: 26px; padding: 18px 20px; border-left: 2px solid var(--amber);
-    background: var(--panel); font-size:.92rem; color: var(--ink-dim);
-  }
-  .quote-block cite{ display:block; margin-top:8px; font-family:var(--mono);
-    font-style:normal; font-size:.72rem; color: var(--ink-faint); letter-spacing:.05em; }
-
-  /* ---------- projects ---------- */
-  .proj-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  @media (max-width: 760px){ .proj-grid{ grid-template-columns: 1fr; } }
-  .card{
-    position:relative;
-    background: var(--panel); border: 1px solid var(--rule);
-    padding: 26px; transition: border-color .15s ease, transform .15s ease;
-  }
-  .card::before, .card::after{
-    content:""; position:absolute; width:8px; height:8px;
-    border: 1px solid var(--ink-faint); opacity:.6;
-  }
-  .card::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
-  .card::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
-  .card:hover{ border-color: var(--green); transform: translateY(-2px); }
-  .card h3{ font-family: var(--mono); font-size: 1.02rem; margin-bottom:10px; font-weight:600; }
-  .card p{ color: var(--ink-dim); font-size:.9rem; margin-bottom: 16px; }
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chip{
-    font-family: var(--mono); font-size:.68rem; color: var(--ink-dim);
-    border: 1px solid var(--rule); padding: 4px 9px; letter-spacing:.03em;
-  }
-
-  /* ---------- skills ---------- */
-  .skill-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  @media (max-width: 860px){ .skill-grid{ grid-template-columns: 1fr; } }
-  .skill-col h4{
-    font-family: var(--mono); font-size:.82rem; color: var(--amber);
-    text-transform:uppercase; letter-spacing:.08em; margin-bottom: 16px;
-    padding-bottom: 10px; border-bottom: 1px solid var(--rule);
-  }
-  .skill-col ul{ list-style:none; }
-  .skill-col li{
-    font-size:.92rem; color: var(--ink-dim); padding: 7px 0;
-    display:flex; gap:10px; align-items:baseline;
-  }
-  .skill-col li::before{ content:"—"; color: var(--ink-faint); flex-shrink:0; }
-
-  /* ---------- certifications ---------- */
-  .cert-list{ display:flex; flex-direction:column; gap:1px; background: var(--rule); }
-  .cert-row{
-    background: var(--panel); padding: 20px 24px;
-    display:grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items:center;
-  }
-  @media (max-width: 700px){ .cert-row{ grid-template-columns: 1fr; text-align:left; } }
-  .cert-name{ font-weight:600; font-size:.96rem; }
-  .cert-meta{ font-family: var(--mono); font-size:.74rem; color: var(--ink-faint); margin-top:4px; }
-  .cert-hours{ font-family: var(--mono); font-size:.82rem; color: var(--green); white-space:nowrap; }
-  .cert-date{ font-family: var(--mono); font-size:.78rem; color: var(--ink-dim); white-space:nowrap; }
-
-  /* ---------- availability / contact ---------- */
-  .avail{
-    background: var(--panel);
-    border: 1px solid var(--rule);
-    padding: 44px;
-    display:grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items:center;
-  }
-  @media (max-width: 800px){ .avail{ grid-template-columns:1fr; padding: 30px; } }
-  .avail h3{ font-family: var(--mono); font-size:1.3rem; margin-bottom: 12px; }
-  .avail p{ color: var(--ink-dim); font-size:.95rem; margin-bottom: 8px; }
-  .avail .targets{ margin-top: 14px; display:flex; flex-wrap:wrap; gap:8px; }
-  .contact-links{ display:flex; flex-direction:column; gap: 12px; }
-  .contact-links a{
-    font-family: var(--mono); font-size:.85rem; text-decoration:none;
-    color: var(--ink-dim); border-bottom: 1px dashed var(--rule); padding-bottom: 6px;
-    transition: color .15s ease;
-  }
-  .contact-links a:hover{ color: var(--green); }
-
-  /* ---------- experience log ---------- */
-  .xp-list{ display:flex; flex-direction:column; }
-  .xp-row{
-    display:grid; grid-template-columns: 130px 1fr; gap: 24px;
-    padding: 24px 0; border-top: 1px solid var(--rule);
-  }
-  .xp-row:last-child{ border-bottom: 1px solid var(--rule); }
-  @media (max-width: 640px){ .xp-row{ grid-template-columns: 1fr; gap: 6px; } }
-  .xp-period{ font-family: var(--mono); font-size:.78rem; color: var(--green); white-space:nowrap; }
-  .xp-period span{ display:block; color: var(--ink-faint); font-size:.72rem; margin-top:4px; }
-  .xp-role{ font-weight:600; font-size:.98rem; margin-bottom: 4px; }
-  .xp-org{ font-family: var(--mono); font-size:.76rem; color: var(--ink-dim); margin-bottom: 8px; letter-spacing:.03em; }
-  .xp-desc{ color: var(--ink-dim); font-size:.9rem; }
-
-  /* ---------- habilitations ---------- */
-  .hab-row{ display:flex; gap:12px; flex-wrap:wrap; margin-top: 18px; }
-  .hab-chip{
-    font-family: var(--mono); font-size:.76rem; color: var(--amber);
-    border: 1px solid var(--rule); padding: 8px 14px; display:flex; align-items:center; gap:8px;
-  }
-  .hab-chip::before{ content:"⚡"; font-size:.8rem; }
-
-  footer{ padding: 40px 0 60px; text-align:center; }
-  footer .foot-line{
-    font-family: var(--mono); font-size:.78rem; color: var(--ink-faint); letter-spacing:.04em;
-  }
+:root{--bg:#0a1220;--panel:#111b2e;--line:#22314b;--text:#dbe5f3;--mute:#8d9db5;--acc:#5cc8ff;--run:#ffb347}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 "Space Grotesk",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;height:56px}
+.logo{font:500 .95rem "IBM Plex Mono",monospace;text-decoration:none;color:var(--acc)}
+nav ul{display:flex;gap:1.1rem;list-style:none;padding:0;overflow-x:auto}
+nav ul a{color:var(--mute);text-decoration:none;font-size:.9rem;white-space:nowrap}
+nav ul a:hover{color:var(--text)}
+section{padding:4.5rem 0 1rem}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);letter-spacing:-.02em;margin-bottom:.4rem}
+h3{font-size:1.1rem;margin-bottom:.4rem}
+.sub{color:var(--mute);margin-bottom:2rem;max-width:60ch}
+.hero{padding-top:4rem;display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center}
+.status{display:inline-block;border:1px solid var(--run);color:var(--run);padding:.2rem .7rem;border-radius:99px;font-size:.85rem;margin-bottom:1.2rem}
+.role{color:var(--acc);font:500 .95rem "IBM Plex Mono",monospace;margin-bottom:.6rem}
+.lead{font-size:1.3rem;line-height:1.4;margin:1.2rem 0 1rem;max-width:30ch}
+.hero p.txt{color:var(--mute);max-width:52ch}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{padding:.65rem 1.2rem;border-radius:6px;text-decoration:none;border:1px solid var(--line);font-weight:500}
+.btn.p{background:var(--acc);color:#06121f;border-color:var(--acc)}
+.btn:hover{border-color:var(--acc)}
+.scope{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.2rem;font:400 .85rem "IBM Plex Mono",monospace;color:var(--mute)}
+.scope .hd{display:flex;justify-content:space-between;margin-bottom:.8rem}
+.scope .hd span:last-child{color:var(--acc)}
+.scope svg{width:100%;height:auto;display:block;max-height:320px}
+.scope .ring{fill:none;stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
+.scope .tick{stroke:var(--line);stroke-width:1.5}
+.scope .pan{fill:none;stroke:var(--mute);stroke-width:2}
+.scope .body{fill:none;stroke:var(--acc);stroke-width:2}
+.scope .rd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;border-top:1px dashed var(--line);padding-top:.9rem;margin-top:.8rem;white-space:nowrap}
+.scope strong{display:inline-block;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.scope #th{min-width:7ch}
+.scope #om{min-width:12ch}
+.scope #stt{min-width:9ch}
+.scope strong.ok{color:var(--acc)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem}
+.two p+p{margin-top:1rem}
+.facts{display:grid;gap:.8rem;align-content:start}
+.fact{border-left:2px solid var(--acc);padding:.2rem 0 .2rem .9rem}
+.fact span{display:block;color:var(--mute);font-size:.85rem}
+.quote{margin-top:2rem;color:var(--mute);font-style:italic;border-left:2px solid var(--line);padding-left:1rem;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
+.card p{color:var(--mute);font-size:.95rem}
+.card.now{grid-column:1/-1;border-color:var(--run)}
+.badge{display:inline-block;font-size:.8rem;color:var(--run);margin-left:.5rem;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;list-style:none;padding:0}
+.tags li{font:400 .78rem "IBM Plex Mono",monospace;color:var(--acc);border:1px solid var(--line);padding:.1rem .5rem;border-radius:4px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.skills ul{list-style:none;padding:0;color:var(--mute)}
+.skills li{padding:.25rem 0;border-bottom:1px solid var(--line)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:.8rem}
+.cert{border:1px solid var(--line);border-radius:8px;padding:.9rem 1rem}
+.cert small{display:block;color:var(--mute)}
+.tl{list-style:none;padding:0;border-left:1px solid var(--line);margin-left:.4rem}
+.tl>li{position:relative;padding:0 0 1.8rem 1.6rem}
+.tl>li::before{content:"";position:absolute;left:-5px;top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.when{font:400 .85rem "IBM Plex Mono",monospace;color:var(--mute)}
+.tl h3{margin:.1rem 0}
+.org{color:var(--acc);font-size:.95rem}
+.tl ul{margin:.5rem 0 0 1.1rem;color:var(--mute)}
+.hab{color:var(--mute);margin-top:.5rem}
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2rem}
+.contact .links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.2rem}
+.contact a{color:var(--acc)}
+footer{padding:3rem 0;color:var(--mute);font:400 .85rem "IBM Plex Mono",monospace}
+@media(max-width:800px){.hero,.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav><div class="wrap">
+<a class="logo" href="#top">SAMY_NAOUE</a>
+<ul>
+<li><a href="#profil">Profil</a></li>
+<li><a href="#projets">Projets</a></li>
+<li><a href="#competences">Compétences</a></li>
+<li><a href="#certifications">Certifications</a></li>
+<li><a href="#experiences">Expériences</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div></nav>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="brand">SAMY<span>_</span>NAOUE</div>
-    <ul class="nav-links">
-      <li><a href="#profil">Profil</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#competences">Compétences</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#experiences">Expériences</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="status-pill"><span class="dot"></span> DISPONIBLE — ALTERNANCE SEPT. 2026</div>
+<main id="top">
+<div class="wrap hero">
+<div>
+<span class="status">Disponible : stage de fin d’études, février / mars 2027</span>
+<p class="role">Ingénieur automatisme &amp; systèmes de contrôle</p>
+<h1>Samy Naoue</h1>
+<p class="lead">Je conçois des systèmes qui se stabilisent tout seuls : des boucles de commande industrielles aux satellites.</p>
+<p class="txt">Étudiant en Master Automatique et Systèmes Électriques (parcours SMART) à l’Université de Lille, diplômé ingénieur en systèmes automatisés. Expérience en programmation d’automates Siemens, conception d’IHM, supervision et gestion technique de bâtiment. Avec une vraie passion pour l’aérospatial.</p>
+<div class="btns"><a class="btn p" href="#contact">Me contacter</a><a class="btn" href="#projets">Voir les projets</a></div>
+</div>
+<div class="scope" role="img" aria-label="Simulation du contrôle d’attitude d’un nanosatellite qui se stabilise">
+<div class="hd"><span>ATT-CTRL // NANOSAT-01</span><span>LIVE</span></div>
+<svg viewBox="-150 -150 300 300" aria-hidden="true">
+<circle class="ring" r="100"/>
+<g class="tick"><line x1="0" y1="-140" x2="0" y2="-108"/><line x1="0" y1="140" x2="0" y2="108"/><line x1="-140" y1="0" x2="-108" y2="0"/><line x1="140" y1="0" x2="108" y2="0"/></g>
+<g id="sat">
+<g class="pan"><rect x="-76" y="-12" width="44" height="24"/><rect x="32" y="-12" width="44" height="24"/><line x1="-32" y1="0" x2="-20" y2="0"/><line x1="20" y1="0" x2="32" y2="0"/></g>
+<rect class="body" x="-20" y="-20" width="40" height="40"/>
+</g>
+</svg>
+<div class="rd"><span>θ : <strong id="th">0.00°</strong></span><span>ω : <strong id="om">0.00 rad/s</strong></span><span>STATUT : <strong id="stt">STABILISÉ</strong></span></div>
+</div>
+</div>
 
-  </div>
-</nav>
+<section id="profil"><div class="wrap">
+<h2>Formation &amp; parcours</h2>
+<p class="sub">Une double culture terrain / commande : de la programmation d’automates industriels à la modélisation de lois de commande avancées.</p>
+<div class="two">
+<div>
+<p>Je suis actuellement en <strong>Master Automatique et Systèmes Électriques</strong>, parcours <strong>SMART (Systèmes, Machines Autonomes et Réseaux de Terrain)</strong> à l’Université de Lille, après un diplôme d’ingénieur en systèmes automatisés obtenu à l’École Nationale Supérieure Polytechnique de Douala.</p>
+<p>Côté terrain, j’ai une expérience industrielle en <strong>programmation d’automates Siemens (S7-1200 / S7-400 / S7-300)</strong>, conception d’<strong>IHM</strong>, systèmes de supervision, et gestion technique de bâtiment / énergie. Côté théorie, je travaille sur la représentation d’état, les observateurs, la commande LQR et la stabilité de Lyapunov.</p>
+<p>Ce qui me porte au-delà du cahier des charges : une passion sincère pour l’aérospatial, nourrie par des lectures comme celles d’Hubert Reeves, Ann Druyan et Ashlee Vance.</p>
+</div>
+<div class="facts">
+<div class="fact">Master Automatique &amp; Systèmes Électriques, parcours SMART<span>Université de Lille</span></div>
+<div class="fact">Ingénieur en systèmes automatisés<span>ENSP Douala</span></div>
+<div class="fact">TIA Portal, Siemens S7, IHM, supervision, GTB<span>Terrain</span></div>
+<div class="fact">Stage de fin d’études dès février / mars 2027, industrie 4.0, aérospatial et automatisme industriel<span>Recherche</span></div>
+</div>
+</div>
+<p class="quote">« Concevoir un système de commande, c’est apprendre à un objet à retrouver son équilibre tout seul. » Sur l’intérêt pour la commande non linéaire et le contrôle d’attitude.</p>
+</div></section>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">// Ingénieur automatisme & systèmes de contrôle</span>
-      <h1>Samy Naoue</h1>
-      <p class="hero-sub">Je conçois des systèmes qui se stabilisent tout seuls : des boucles de commande industrielles aux satellites.</p>
-      <p class="hero-body">Étudiant en Master Automatique et Systèmes Électriques (parcours SMART) à l'Université de Lille, diplômé ingénieur en systèmes automatisés. Expérience en programmation d'automates Siemens, conception d'IHM, supervision et gestion technique de bâtiment. Avec une vraie passion pour l'aérospatial.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#contact">Me contacter</a>
-        <a class="btn btn-ghost" href="#projets">Voir les projets</a>
-      </div>
-    </div>
+<section id="projets"><div class="wrap">
+<h2>Travaux techniques récents</h2>
+<p class="sub">Des boucles de commande simulées aux chaînes IoT bout en bout, et des applications de gestion développées sur mesure.</p>
+<div class="grid">
 
-    <div class="scope">
-      <div class="scope-head"><span>ATT-CTRL // NANOSAT-01</span><span>LIVE</span></div>
-      <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle class="orbit" cx="130" cy="120" r="86"/>
-        <g class="sat-group">
-          <rect x="118" y="108" width="24" height="24" fill="none" stroke="#6EE7B0" stroke-width="1.5"/>
-          <rect x="86" y="114" width="26" height="12" fill="none" stroke="#8C9AB8" stroke-width="1.2"/>
-          <rect x="148" y="114" width="26" height="12" fill="none" stroke="#8C9AB8" stroke-width="1.2"/>
-          <line x1="112" y1="120" x2="118" y2="120" stroke="#8C9AB8" stroke-width="1.2"/>
-          <line x1="142" y1="120" x2="148" y2="120" stroke="#8C9AB8" stroke-width="1.2"/>
-          <path class="thruster" d="M118 132 l-10 14 M118 132 l-4 16" stroke="#E8A23A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-        </g>
-        <line x1="130" y1="20" x2="130" y2="34" stroke="#24314D" stroke-width="1"/>
-        <line x1="130" y1="206" x2="130" y2="220" stroke="#24314D" stroke-width="1"/>
-        <line x1="20" y1="120" x2="34" y2="120" stroke="#24314D" stroke-width="1"/>
-        <line x1="226" y1="120" x2="240" y2="120" stroke="#24314D" stroke-width="1"/>
-      </svg>
-      <div class="telemetry">
-        <span>θ&nbsp;: <b>0.00°</b></span>
-        <span>ω&nbsp;: <b>0.00&nbsp;rad/s</b></span>
-        <span>STATUT&nbsp;: <b>STABILISÉ</b></span>
-      </div>
-    </div>
-  </div>
-</header>
+<article class="card now">
+<h3>Electrolife : interprétation des alarmes d’un électrolyseur<span class="badge">En cours</span></h3>
+<p>Projet européen sur l’hydrogène vert. L’objectif : améliorer le suivi de l’électrolyse de l’eau à haute température en rendant les alarmes de l’IHM de supervision compréhensibles. Je simule le procédé sous Simulink, j’implémente les indicateurs de fautes et un algorithme de décision qui transforme les alarmes en messages lisibles, puis je construis la matrice de surveillabilité. Les alarmes actives sont stockées dans MongoDB et affichées dans une application MATLAB App Designer. Le projet s’appuie sur la modélisation Bond Graph du procédé et sur l’intelligence artificielle pour associer les situations aux défauts.</p>
+<ul class="tags"><li>MATLAB/Simulink</li><li>Bond Graph</li><li>App Designer</li><li>MongoDB</li><li>Supervision IHM</li><li>Hydrogène vert</li></ul>
+</article>
 
-<section id="profil">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Profil</span>
-      <h2 class="sec-title">Formation & parcours</h2>
-      <p class="sec-note">Une double culture terrain / commande : de la programmation d'automates industriels à la modélisation de lois de commande avancées.</p>
-    </div>
+<article class="card">
+<h3>Contrôle d’attitude de nanosatellite</h3>
+<p>Modélisation Simulink d’une loi de commande non linéaire basée sur Lyapunov, en trois volets : retour d’état 2D avec commande bang-bang, pleine actuation 3D à gain diagonal, et commande non linéaire 1D sous-actionnée avec terme exponentiel. Débogage d’une erreur de dimension de S-function.</p>
+<ul class="tags"><li>MATLAB/Simulink</li><li>Lyapunov</li><li>Commande non linéaire</li></ul>
+</article>
 
-    <div class="profile-grid">
-      <div class="profile-text">
-        <p>Je suis actuellement en <strong>Master Automatique et Systèmes Électriques</strong>, parcours <strong>SMART (Systèmes, Machines Autonomes et Réseaux de Terrain)</strong> à l'Université de Lille, après un diplôme d'ingénieur en systèmes automatisés obtenu à l'École Nationale Supérieure Polytechnique de Douala.</p>
-        <p>Côté terrain, j'ai une expérience industrielle en <strong>programmation d'automates Siemens (S7 - 1200 / S7-400 / S7-300)</strong>, conception d'<strong>IHM</strong>, systèmes de supervision, et gestion technique de bâtiment / énergie. Côté théorie, je travaille sur la représentation d'état, les observateurs, la commande LQR et la stabilité de Lyapunov.</p>
-        <p>Ce qui me porte au-delà du cahier des charges : une passion sincère pour l'aérospatial, nourrie par des lectures comme celles d'Hubert Reeves, Ann Druyan et Ashlee Vance.</p>
-      </div>
+<article class="card">
+<h3>Chaîne IoT de monitoring médical</h3>
+<p>Pipeline temps réel simulant six dispositifs médicaux connectés, avec agrégation en périphérie, détection d’anomalies et publication double-broker vers le cloud.</p>
+<ul class="tags"><li>MQTT / Mosquitto</li><li>AWS IoT Core</li><li>MongoDB / DynamoDB</li><li>Python</li></ul>
+</article>
 
-      <div>
-        <div class="spec-sheet">
-          <div class="spec-row"><div class="k">Formation</div><div class="v">Master Automatique & Systèmes Électriques, parcours SMART (Système Machines Autonomes et Réseaux de Terrain), Université de Lille</div></div>
-          <div class="spec-row"><div class="k">Diplôme</div><div class="v">Ingénieur en systèmes automatisés, ENSP Douala</div></div>
-          <div class="spec-row"><div class="k">Terrain</div><div class="v">TIA Portal, Siemens S7-400/S7-300, IHM, supervision, GTB</div></div>
-          <div class="spec-row"><div class="k">Recherche</div><div class="v">Alternance 24 mois, dès sept. 2026, industries 4.0, aérospatial & automatisme industriel ou stage en janv. 2027</div></div>
-        </div>
-        <div class="quote-block">
-          « Concevoir un système de commande, c'est apprendre à un objet à retrouver son équilibre tout seul. »
-          <cite>— sur l'intérêt pour la commande non linéaire et l'attitude control</cite>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<article class="card">
+<h3>Régulation d’un canal de navigation</h3>
+<p>LQR augmenté à 7 états avec observateur de Luenberger (pôles placés à 5× ceux de la commande), sur un modèle hydraulique non linéaire de Saint-Venant (différences finies amont). Livrable accompagné d’une animation isométrique d’écluse en canvas.</p>
+<ul class="tags"><li>LQR</li><li>Observateur de Luenberger</li><li>Simulink</li></ul>
+</article>
 
-<section id="projets">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Projets</span>
-      <h2 class="sec-title">Travaux techniques récents</h2>
-      <p class="sec-note">Des boucles de commande simulées aux chaînes IoT bout en bout.</p>
-    </div>
+<article class="card">
+<h3>Applications de gestion en C# / .NET MVC</h3>
+<p>Deux applications web développées en C# : une gestion des utilisateurs d’une entreprise pour le pointage, avec CRUD complet, et une gestion des équipements d’un immeuble. Données stockées dans des bases SQL.</p>
+<ul class="tags"><li>C#</li><li>.NET Core MVC</li><li>SQL</li><li>CRUD</li></ul>
+</article>
 
-    <div class="proj-grid">
-      <div class="card">
-        <h3>Contrôle d'attitude de nanosatellite</h3>
-        <p>Modélisation Simulink d'une loi de commande non linéaire basée sur Lyapunov, en trois volets : retour d'état 2D avec commande bang-bang, pleine actuation 3D à gain diagonal, et commande non linéaire 1D sous-actionnée avec terme exponentiel. Débogage d'une erreur de dimension de S-function.</p>
-        <div class="chips"><span class="chip">MATLAB/Simulink</span><span class="chip">Lyapunov</span><span class="chip">Commande non linéaire</span></div>
-      </div>
+<article class="card">
+<h3>Gestion des stocks en VBA Excel</h3>
+<p>Application Excel développée en VBA pour la gestion des stocks d’une entreprise de vente.</p>
+<ul class="tags"><li>VBA</li><li>Excel</li><li>Gestion de stocks</li></ul>
+</article>
 
-      <div class="card">
-        <h3>Chaîne IoT de monitoring médical</h3>
-        <p>Pipeline temps réel simulant six dispositifs médicaux connectés, avec agrégation en périphérie, détection d'anomalies et publication double-broker vers le cloud.</p>
-        <div class="chips"><span class="chip">MQTT / Mosquitto</span><span class="chip">AWS IoT Core</span><span class="chip">MongoDB / DynamoDB</span><span class="chip">Python</span></div>
-      </div>
+<article class="card">
+<h3>Contrôleurs de feux de circulation</h3>
+<p>Logique d’intersection sur Arduino avec temporisation non bloquante via <code>millis()</code>, et mode maintenance dédié.</p>
+<ul class="tags"><li>Arduino</li><li>C++</li><li>Logique séquentielle</li></ul>
+</article>
 
-      <div class="card">
-        <h3>Régulation d'un canal de navigation</h3>
-        <p>LQR augmenté à 7 états avec observateur de Luenberger (pôles placés à 5× ceux de la commande), sur un modèle hydraulique non linéaire de Saint-Venant (différences finies amont). Livrable accompagné d'une animation isométrique d'écluse en canvas.</p>
-        <div class="chips"><span class="chip">LQR</span><span class="chip">Observateur de Luenberger</span><span class="chip">Simulink</span></div>
-      </div>
+<article class="card">
+<h3>Comparatif Tazzari Zero / Renault Twizy</h3>
+<p>Projet de bureau d’étude comparant les performances de deux véhicules électriques urbains selon la norme ECE, dans le cadre du Master SMART.</p>
+<ul class="tags"><li>Véhicule électrique</li><li>Norme ECE</li><li>Bureau d’étude</li></ul>
+</article>
 
-      <div class="card">
-        <h3>Contrôleurs de feux de circulation</h3>
-        <p>Logique d'intersection sur Arduino avec temporisation non bloquante via <code>millis()</code>, et mode maintenance dédié.</p>
-        <div class="chips"><span class="chip">Arduino</span><span class="chip">C++</span><span class="chip">Logique séquentielle</span></div>
-      </div>
+<article class="card">
+<h3>Simulation RFID sous Factory I/O</h3>
+<p>Exploration d’une communication Modbus TCP/IP pour une simulation RFID, réalisée sans passer par TIA Portal.</p>
+<ul class="tags"><li>Modbus TCP/IP</li><li>Factory I/O</li><li>RFID</li></ul>
+</article>
 
-      <div class="card">
-        <h3>Comparatif Tazzari Zero / Renault Twizy</h3>
-        <p>Projet de bureau d'étude comparant les performances de deux véhicules électriques urbains selon la norme ECE, dans le cadre du Master SMART.</p>
-        <div class="chips"><span class="chip">Véhicule électrique</span><span class="chip">Norme ECE</span><span class="chip">Bureau d'étude</span></div>
-      </div>
+</div>
+</div></section>
 
-      <div class="card">
-        <h3>Simulation RFID — Factory I/O</h3>
-        <p>Exploration d'une communication Modbus TCP/IP pour une simulation RFID, réalisée sans passer par TIA Portal.</p>
-        <div class="chips"><span class="chip">Modbus TCP/IP</span><span class="chip">Factory I/O</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="competences"><div class="wrap">
+<h2>Boîte à outils</h2>
+<p class="sub">Du terrain industriel à la théorie de la commande.</p>
+<div class="skills">
+<div class="card"><h3>Automatisme industriel</h3><ul>
+<li>TIA Portal</li><li>Siemens S7-1200 / S7-400 / S7-300</li><li>Vijeo Citect · PcVue</li><li>Unity Pro XL</li><li>Conception IHM &amp; supervision</li><li>Gestion technique de bâtiment / énergie</li></ul></div>
+<div class="card"><h3>Théorie de la commande</h3><ul>
+<li>Représentation d’état</li><li>Discrétisation (ZOH / Tustin)</li><li>Commande LQR</li><li>Observateurs de Luenberger</li><li>Stabilité de Lyapunov</li></ul></div>
+<div class="card"><h3>Programmation</h3><ul>
+<li>Python</li><li>MATLAB / Simulink</li><li>C# · .NET Core MVC</li><li>C / C++</li><li>VBA</li><li>SQL</li></ul></div>
+</div>
+</div></section>
 
-<section id="competences">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Compétences</span>
-      <h2 class="sec-title">Boîte à outils</h2>
-    </div>
+<section id="certifications"><div class="wrap">
+<h2>Formation continue</h2>
+<p class="sub">Certifications suivies en ligne.</p>
+<div class="certs">
+<div class="cert">Siemens S7-1200 PLC &amp; IHM via TIA Portal (Advanced)<small>Udemy · 14,5 h · Mai 2026</small></div>
+<div class="cert">IoT for Industry 4.0 : Cloud, Edge AI &amp; Smart Systems<small>Udemy · 21,5 h · Juillet 2026</small></div>
+<div class="cert">Développeur C# — Formation complète 2024<small>Udemy · 24,5 h · Sept. 2024</small></div>
+<div class="cert">Créer un site web Pro en C# avec ASP.NET MVC 6 et Bootstrap<small>Udemy · 7,5 h · Janv. 2025</small></div>
+<div class="cert">Data Science avec Python en 2025 : le cours ultime<small>Udemy · 52,5 h · Juillet 2025</small></div>
+<div class="cert">QC101 Quantum Computing &amp; Intro to Quantum Machine Learning<small>Udemy · 12 h · Nov. 2025</small></div>
+</div>
+</div></section>
 
-    <div class="skill-grid">
-      <div class="skill-col">
-        <h4>Automatisme industriel</h4>
-        <ul>
-          <li>TIA Portal</li>
-          <li>Siemens S7-1200 / S7-400 / S7-300</li>
-          <li>Vijeo Citect · PcVue</li>
-          <li>Unity Pro XL</li>
-          <li>Conception IHM & supervision</li>
-          <li>Gestion technique de bâtiment / énergie</li>
-        </ul>
-      </div>
-      <div class="skill-col">
-        <h4>Théorie de la commande</h4>
-        <ul>
-          <li>Représentation d'état</li>
-          <li>Discrétisation (ZOH / Tustin)</li>
-          <li>Commande LQR</li>
-          <li>Observateurs de Luenberger</li>
-          <li>Stabilité de Lyapunov</li>
-        </ul>
-      </div>
-      <div class="skill-col">
-        <h4>Programmation</h4>
-        <ul>
-          <li>Python</li>
-          <li>MATLAB / Simulink</li>
-          <li>SQL</li>
-          <li>C# · .NET Core MVC</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="experiences"><div class="wrap">
+<h2>Stages &amp; terrain</h2>
+<p class="sub">Quatre stages académiques et un poste d’assistant maintenance, tous orientés automatisme industriel et instrumentation.</p>
+<ul class="tl">
+<li><span class="when">2024–2025 · 11 mois</span>
+<h3>Assistant Maintenance</h3>
+<span class="org">Boissons du Cameroun (Groupe Castel Cameroun) · Maintenance</span>
+<ul>
+<li>Mise en place d’un projet de centralisation des données de consommation énergétique du site.</li>
+<li>Réalisation des schémas électriques et remise en conformité à la norme NF C 15-100 de 25 armoires électriques du site industriel.</li>
+</ul></li>
+<li><span class="when">2024 · 7 mois</span>
+<h3>Stagiaire académique</h3>
+<span class="org">Omnium Service (SNEF Cameroun) · Industrie</span>
+<ul><li>Conception d’une Gestion Technique de Bâtiment (R+8) pour l’immeuble BGFI Bank à Douala-Bonapriso.</li></ul></li>
+<li><span class="when">2023 · 2 mois</span>
+<h3>Stagiaire académique</h3>
+<span class="org">Dangote Cement · Électricité et Instrumentation</span>
+<ul><li>Optimisation du système d’aiguillage des sacs, commandé par des automates Siemens Simatic S7-400 et S7-300.</li></ul></li>
+<li><span class="when">2022 · 2 mois</span>
+<h3>Stagiaire académique</h3>
+<span class="org">Aluminium du Cameroun · Contrôle et régulation</span>
+<ul><li>Conception d’une interface Homme-Machine et analyse fonctionnelle d’une osmoseuse industrielle.</li></ul></li>
+</ul>
+<p class="hab">Habilitation électrique (4 jours) et sécurité incendie (2 jours), Castel Academy.</p>
+</div></section>
 
-<section id="certifications">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Certifications</span>
-      <h2 class="sec-title">Formation continue</h2>
-    </div>
+<section id="contact"><div class="wrap">
+<div class="contact">
+<h2>En recherche d’un stage de fin d’études</h2>
+<p class="sub" style="margin-bottom:0">À partir de février / mars 2027, en automatisme industriel, contrôle-commande, systèmes embarqués, IIoT et aérospatial.</p>
+<div class="links">
+<a href="mailto:samynaoue5@gmail.com">samynaoue5@gmail.com</a>
+<a href="tel:+330743548209">+33 07 43 54 82 09</a>
+<a href="https://www.linkedin.com/in/samy-naoue-a9235b24b/">LinkedIn</a>
+<a href="https://github.com/SamyyNaoue-dot">GitHub</a>
+</div>
+</div>
+</div></section>
+</main>
 
-    <div class="cert-list">
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">Siemens S7-1200 PLC & IHM via TIA Portal (Advanced)</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">14,5 h</div>
-        <div class="cert-date">Mai 2026</div>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">IoT for Industry 4.0 : Cloud, Edge AI & Smart Systems</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">21,5 h</div>
-        <div class="cert-date">Juillet 2026</div>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">Développeur C# — Formation complète 2024</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">24,5 h</div>
-        <div class="cert-date">Sept. 2024</div>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">Créer un site web Pro en C# avec ASP.NET MVC 6 et Bootstrap</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">7,5 h</div>
-        <div class="cert-date">Janv. 2025</div>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">Data Science avec Python en 2025 : le cours ultime</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">52,5 h</div>
-        <div class="cert-date">Juillet 2025</div>
-      </div>
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">QC101 Quantum Computing & Intro to Quantum Machine Learning</div>
-          <div class="cert-meta">Udemy</div>
-        </div>
-        <div class="cert-hours">12 h</div>
-        <div class="cert-date">Nov. 2025</div>
-      </div>
-    </div>
-  </div>
-</section>
+<footer><div class="wrap">Samy Naoue — Boucle fermée. En attente de votre retour.</div></footer>
 
-<section id="experiences">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag">Expériences</span>
-      <h2 class="sec-title">Stages & terrain</h2>
-      <p class="sec-note">Quatre stages académiques et un poste d'assistant maintenance, tous orientés automatisme industriel et instrumentation.</p>
-    </div>
-
-    <div class="xp-list">
-      <div class="xp-row">
-        <div class="xp-period">2024–2025<span>11 mois</span></div>
-        <div>
-          <div class="xp-role">Assistant Maintenance</div>
-          <div class="xp-org">SABC — Groupe Castel Cameroun · Maintenance</div>
-          <div class="xp-desc">Mise en place d'un projet de centralisation des données de consommation énergétique du site.</div>
-        </div>
-      </div>
-      <div class="xp-row">
-        <div class="xp-period">2024<span>7 mois</span></div>
-        <div>
-          <div class="xp-role">Stagiaire académique</div>
-          <div class="xp-org">Omnium Service — SNEF Cameroun · Industrie</div>
-          <div class="xp-desc">Conception d'une Gestion Technique de Bâtiment (R+8) pour l'immeuble BGFI Bank à Douala-Bonapriso.</div>
-        </div>
-      </div>
-      <div class="xp-row">
-        <div class="xp-period">2023<span>2 mois</span></div>
-        <div>
-          <div class="xp-role">Stagiaire académique</div>
-          <div class="xp-org">Dangote Cement · Électricité et Instrumentation</div>
-          <div class="xp-desc">Optimisation du système d'aiguillage des sacs, commandé par des automates Siemens Simatic S7-400 et S7-300.</div>
-        </div>
-      </div>
-      <div class="xp-row">
-        <div class="xp-period">2022<span>2 mois</span></div>
-        <div>
-          <div class="xp-role">Stagiaire académique</div>
-          <div class="xp-org">Aluminium du Cameroun · Contrôle et régulation</div>
-          <div class="xp-desc">Conception d'une interface Homme-Machine et analyse fonctionnelle d'une osmoseuse industrielle.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hab-row">
-      <div class="hab-chip">Habilitation électrique — 4 jours, Castel Academy</div>
-      <div class="hab-chip">Sécurité incendie — 2 jours, Castel Academy</div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="avail">
-      <div>
-        <span class="tag amber">Disponibilité</span>
-        <h3 style="margin-top:16px;">En recherche d'un stage ou d'une alternance de 12 mois, à partir de septembre 2026</h3>
-        <p>Ciblant des postes en automatisme industriel, contrôle-commande, systèmes embarqués, IIoT et en aérospatial.</p>
-        <div class="targets">
-          <span class="chip">Contrôle-commande</span>
-          <span class="chip">Industrie du transport</span>
-          <span class="chip">Systèmes embarqués</span>
-          <span class="chip">IIoT / MES</span>
-        </div>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:samynaoue5@gmail.com">✉ samynaoue5@gmail.com</a>
-        <a href="tel:+330743548209">☎ +33 07 43 54 82 09</a>
-        <a href="https://www.linkedin.com/in/samy-naoue-a9235b24b/" target="_blank" rel="noopener">↗ LinkedIn</a>
-        <a href="https://github.com/SamyyNaoue-dot" target="_blank" rel="noopener">↗ GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-line">Samy Naoue — Boucle fermée. En attente de votre retour.</div>
-  </div>
-</footer>
-
+<script>
+(function(){
+var sat=document.getElementById("sat"),th=document.getElementById("th"),om=document.getElementById("om"),st=document.getElementById("stt");
+function show(a,w,ok){
+sat.setAttribute("transform","rotate("+a.toFixed(2)+")");
+th.textContent=(Math.abs(a)<0.005?0:a).toFixed(2)+"°";
+om.textContent=(Math.abs(w)<0.005?0:w).toFixed(2)+" rad/s";
+st.textContent=ok?"STABILISÉ":"—";
+st.className=ok?"ok":"";
+}
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(0,0,true);return;}
+var a0=30,t0=null,tau=1.2,wd=2.6,hold=3.2;
+function frame(ts){
+if(t0===null){t0=ts;}
+var t=(ts-t0)/1000;
+var e=Math.exp(-t/tau);
+var a=a0*e*Math.cos(wd*t);
+var w=a0*e*(-Math.cos(wd*t)/tau-wd*Math.sin(wd*t))*Math.PI/180;
+if(Math.abs(a)<0.3&&t>1){
+show(0,0,true);
+if(t>tau*Math.log(Math.abs(a0)/0.3)+hold){a0=(Math.random()<0.5?-1:1)*(20+Math.random()*20);t0=ts;}
+}else{show(a,w,false);}
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
